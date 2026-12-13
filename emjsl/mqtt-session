@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+    <Session activeView="0">
+        <mainView activeIndex="1">
+            <File firstVisibleLine="0" xOffset="0" scrollWidth="1573" startPos="0" endPos="0" selMode="0" offset="0" wrapCount="1" lang="None (Normal Text)" encoding="-1" userReadOnly="no" filename="e:\Program Files\Notepad++\change.log" backupFilePath="" originalFileLastModifTimestamp="2699987712" originalFileLastModifTimestampHigh="31289903" tabColourId="-1" RTL="no" tabPinned="no" mapFirstVisibleDisplayLine="-1" mapFirstVisibleDocLine="-1" mapLastVisibleDocLine="-1" mapNbLine="-1" mapHigherPos="-1" mapWidth="-1" mapHeight="-1" mapKByteInDoc="512" mapWrapIndentMode="-1" mapIsWrap="no" />
+            <File firstVisibleLine="0" xOffset="0" scrollWidth="1573" startPos="37" endPos="37" selMode="0" offset="0" wrapCount="1" lang="Python" encoding="-1" userReadOnly="no" filename="E:\Python\emjsl\client-mqtt.py" backupFilePath="" originalFileLastModifTimestamp="2175688171" originalFileLastModifTimestampHigh="31296157" tabColourId="-1" RTL="no" tabPinned="no" mapFirstVisibleDisplayLine="-1" mapFirstVisibleDocLine="-1" mapLastVisibleDocLine="-1" mapNbLine="-1" mapHigherPos="-1" mapWidth="-1" mapHeight="-1" mapKByteInDoc="512" mapWrapIndentMode="-1" mapIsWrap="no" />
+        </mainView>
+        <subView activeIndex="0" />
+        <FileBrowser latestSelectedItem="E:\Python\emjsl\client-mqtt.py">
+            <root foldername="E:\iverilog" />
+            <root foldername="D:\xampp" />
+            <root foldername="E:\UKDC\IF-OS\Raspberry\wimvanderbauwhede">
+                <expanded path="E:\UKDC\IF-OS\Raspberry\wimvanderbauwhede\OSH" />
+            </root>
+            <root foldername="E:\Arduino\DT-AVR Inoduino\Software\Arduino IDE Software\arduinoIDE-1.0.4\arduino-1.0.4" />
+            <root foldername="C:\Users\MyBook Z Series\AppData\Local\Arduino15" />
+            <root foldername="E:\APRS-direwolf\direwolf-1.7.0-9807304_i686" />
+            <root foldername="C:\Users\MyBook Z Series\AppData\Local\Temp" />
+            <root foldername="E:\ImageJ" />
+            <root foldername="D:\iverilog\workspace" />
+            <root foldername="D:\aprs" />
+            <root foldername="E:\Python">
+                <expanded path="E:\Python" />
+                <expanded path="E:\Python\emjsl" />
+            </root>
+            <root foldername="E:\Github">
+                <expanded path="E:\Github\APRSBot\commands" />
+                <expanded path="E:\Github\APRSBot-Hari-Pahlawan\.venv" />
+                <expanded path="E:\Github\APRSBot-Hari-Pahlawan\commands" />
+                <expanded path="E:\Github\APRSBot-Hari-Pahlawan\generated_cards" />
+                <expanded path="E:\Github\APRSBot-Hari-Pahlawan\logs" />
+                <expanded path="E:\Github\APRSBot-Hari-Pahlawan\modules" />
+            </root>
+        </FileBrowser>
+    </Session>
+</NotepadPlus>
