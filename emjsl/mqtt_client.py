@@ -34,7 +34,7 @@ class MQTTService:
             #client.subscribe(subscriptions)
             
             client.subscribe(config.WILDCARD_TOPIC)
-            logging.info(f"Subscribed to topic: '{config.SUBSCRIBE_TOPIC}'")
+            logging.info(f"Subscribed to topic: '{config.WILDCARD_TOPIC}'")
         else:
             logging.error(f"Connection failed with return code {rc}")
 
