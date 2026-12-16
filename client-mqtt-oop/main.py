@@ -7,7 +7,6 @@ from mqtt_client import MQTTService
 def main():
     service = MQTTService()
     service.start()
-
     try:
         print("\n=== MQTT Client Running (Press Ctrl+C to stop) ===")
         while True:

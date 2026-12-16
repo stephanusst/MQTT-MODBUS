@@ -8,7 +8,7 @@ def on_connect(client, userdata, flags, rc, properties=None):
         print("Connected successfully to broker!")
         # Subscribing in on_connect() means if we lose the connection and
         # reconnect, the subscriptions will be renewed automatically.
-        client.subscribe("home/livingroom/temperature")
+        client.subscribe("iot-2/#/fmt/json")
     else:
         print(f"Connection failed with code {rc}")
 
