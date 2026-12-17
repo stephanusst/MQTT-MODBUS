@@ -2,22 +2,25 @@ import aprslib
 import time
 
 # --- CONFIGURATION ---
-CALLSIGN = "YD3CLA-10"      # Your amateur radio callsign + SSID
-PASSCODE = "21924"          # Your 5-digit APRS-IS passcode
-TOCALL = "AP9UAG"    # Destination callsign (APBPY = APRS Python)
+CALLSIGN = "YD3CLA-10" # Your amateur radio callsign + SSID
+PASSCODE = "21924"     # Your 5-digit APRS-IS passcode
+TOCALL = "AP9UAG"      # Destination callsign (APBPY = APRS Python)
 
 # Beacon Details (Coordinates: 37°46.50' N, 122°25.12' W)
 # Format for APRS requires exact DDMM.hh (degrees, minutes, hundredths)
 LATITUDE = "0720.48S"       
 LONGITUDE = "11243.83E"
-SYMBOL = "\\"                # Primary symbol table
-SYMBOL_CODE = "j"           # 's' is typically a house/station icon
+SYMBOL = "\\"     # Primary symbol table "/", Secondary "\\"
+SYMBOL_CODE = "j" # 's' is typically a house/station icon
+#COURSE_SPEED = "000/000"
 COMMENT = "Python Beacon Test"
 
 def send_beacon():
     # Build a standard uncompressed position report packet
     # Format: =DDMM.hhD/DDDMM.hhD#Comment
-    payload = f"!{LATITUDE}{SYMBOL}{LONGITUDE}{SYMBOL_CODE}<COURSE/SPEED>{COMMENT}"
+    #payload = f"!{LATITUDE}{SYMBOL}{LONGITUDE}{SYMBOL_CODE}{COURSE_SPEED}{COMMENT}"
+    payload = f"!{LATITUDE}{SYMBOL}{LONGITUDE}{SYMBOL_CODE}{COMMENT}"
+  
     # Construct the full TNC2 formatted frame
     packet = f"{CALLSIGN}>{TOCALL}:{payload}"
     # Connect to the APRS-IS network rotation address
