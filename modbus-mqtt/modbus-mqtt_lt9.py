@@ -6,7 +6,7 @@ from pymodbus.exceptions import ModbusException
 import paho.mqtt.client as mqtt
 
 # --- Configuration ---
-MODBUS_HOST = "11.10.0.100"   # PLC or Sensor IP
+MODBUS_HOST = "11.10.0.100"    # PLC or Sensor IP
 MODBUS_PORT = 502
 MODBUS_UNIT_ID = 1             # Slave/Device ID
 START_REGISTER = 0             # Starting Holding Register address

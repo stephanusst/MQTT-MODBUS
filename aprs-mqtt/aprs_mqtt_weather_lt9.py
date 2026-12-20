@@ -10,8 +10,9 @@ MQTT_PORT = 1883
 MQTT_TOPIC = "factory/line1/sensor_data"
 
 # APRS Position & Weather Symbol Configuration
-LATITUDE = "0717.48S"
-LONGITUDE = "11246.83E"
+LATITUDE = "0717.53S"
+LONGITUDE = "11246.90E"
+
 SYMBOL = "/"          # Primary symbol table "/"
 SYMBOL_CODE = "_"     # MUST be "_" (underscore) for APRS weather stations
 COMMENT = "UKDC Python Weather Test"
@@ -21,6 +22,7 @@ APRS_SERVER = "rotate.aprs2.net"
 APRS_PORT = 14580
 CALLSIGN = "YC3ADM-3"
 PASSCODE = "23981"
+TOCALL = "AP9UAG"      # Destination callsign (APBPY = APRS Python)
 
 def format_aprs_weather(temp_c, humidity=None):
     """Builds a standard APRS Position Weather Report (@DDHHMMz)."""
@@ -53,7 +55,7 @@ def send_to_aprs_is(wx_payload):
             s.sendall(login.encode('utf-8'))
             time.sleep(0.5)
             
-            full_packet = f"{CALLSIGN}>AP9UAG:{wx_payload}\r\n"
+            full_packet = f"{CALLSIGN}>{TOCALL}:{wx_payload}\r\n"
             s.sendall(full_packet.encode('utf-8'))
             print(f"Forwarded WX to APRS-IS: {full_packet.strip()}")
     except Exception as e:
