@@ -1,10 +1,7 @@
-Location Context & Reference:
-
-Prakiraan Cuaca Klampis Ngasem: https://www.bmkg.go.id/cuaca/prakiraan-cuaca/35.78.09.1003
-
-Aviation METAR Data Source: ICAO WARR (aviation.py)
-
-Rain Data Source: APRS Station YB3RDW (aprs.fi API)
+#Location Context & Reference:
+#Prakiraan Cuaca Klampis Ngasem: https://www.bmkg.go.id/cuaca/prakiraan-cuaca/35.78.09.1003
+#Aviation METAR Data Source: ICAO WARR (aviation.py)
+#Rain Data Source: APRS Station YB3RDW (aprs.fi API)
 
 import time
 import socket
@@ -37,15 +34,15 @@ PASSCODE = "23981"
 TOCALL = "APREST"               # Destination callsign updated to APREST
 
 # --- APRS.FI API Configuration (for YB3RDW Rain Data) ---
-APRS_FI_API_KEY = ""           # Insert your aprs.fi API key here (free at https://aprs.fi/page/api)
-YB3RDW_CALLSIGN = "YB3RDW"
+APRS_FI_API_KEY = "204966.yF12UEd4MOTaTOu"           # Insert your aprs.fi API key here (free at https://aprs.fi/page/api)
+YB3RDW_CALLSIGN = "YB3RDW-13"
 
 # --- APRS Station Configuration (Klampis Ngasem) ---
 LATITUDE = "0717.53S"
 LONGITUDE = "11246.90E"
 SYMBOL = "/"                   # Primary symbol table "/"
 SYMBOL_CODE = "_"              # MUST be "_" (underscore) for APRS weather stations
-COMMENT = "Klampis Ngasem WX Station (Modbus + WARR METAR + YB3RDW Rain)"
+COMMENT = "Surabaya WX Station -- A collaborative project by UKDC and ORARI Lokal Surabaya. T/H: Rooftop| W/P: Juanda| Rain:YB3RDW"
 
 # --- Logging Setup ---
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -62,6 +59,9 @@ def fetch_aviation_warr_metar():
         response = requests.get(url, params=params, timeout=10)
         if response.status_code == 200:
             data = response.json()
+            logging.info(
+               f"{data},"
+            )
             if data:
                 metar = data[0]
                 wind_dir = metar.get("wdir")  # Degrees (0-360)
@@ -138,7 +138,7 @@ def format_aprs_weather(
     """Builds a standard APRS Position Weather Report (@DDHHMMz)."""
     utc_now = datetime.now(timezone.utc).strftime("%d%H%Mz")
 
-    wdir_str = f"{int(round(wind_dir)) % 360:03d}" if wind_dir is not None else "..."
+    wdir_str = f"{int(wind_dir) % 360:03d}" if wind_dir is not None else "..."
 
     if wind_speed_kmh is not None:
         wind_speed_mph = wind_speed_kmh * 0.621371
@@ -171,7 +171,6 @@ def format_aprs_weather(
         f"c{wdir_str}s{wspeed_str}g{wgust_str}t{temp_str}"
         f"r{r1_str}p{r24_str}P{rmid_str}h{hum_str}b{press_str}{COMMENT}"
     )
-
 
 def send_to_aprs_is(wx_payload):
     """Sends formatted APRS weather packet to APRS-IS server via TCP socket."""
@@ -273,8 +272,5 @@ def main():
         logging.info("Shutting down Gateway...")
     finally:
         modbus_client.close()
-
-
 if __name__ == "__main__":
     main()
-
