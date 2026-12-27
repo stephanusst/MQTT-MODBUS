@@ -14,7 +14,7 @@ REGISTER_COUNT = 2             # Number of registers to read
 
 MQTT_BROKER = "broker.emqx.io"
 MQTT_PORT = 1883
-MQTT_TOPIC = "factory/line1/sensor_data"
+MQTT_TOPIC = "ukdc/sensor_data"
 POLL_INTERVAL = 120             # Seconds between reads
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
