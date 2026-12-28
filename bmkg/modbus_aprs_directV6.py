@@ -1,8 +1,14 @@
-#Location Context & Reference:
-#Prakiraan Cuaca Klampis Ngasem: https://www.bmkg.go.id/cuaca/prakiraan-cuaca/35.78.09.1003
+################################################################################################
+#APRS WEATHER STATION
+#
+#Modbus
 #Aviation METAR Data Source: ICAO WARR (aviation.py)
-#Rain Data Source: APRS Station YB3RDW (aprs.fi API)
-
+#Rain Data Source: APRS Station YB3RDW-13 (aprs.fi API)
+#
+#Created by Stephanus and Pujiono
+#Laboratorium Hardware UKDC
+#Modified: 2026/12/26
+#################################################################################################
 import time
 import socket
 import logging
@@ -42,7 +48,7 @@ LATITUDE = "0717.53S"
 LONGITUDE = "11246.90E"
 SYMBOL = "/"                   # Primary symbol table "/"
 SYMBOL_CODE = "_"              # MUST be "_" (underscore) for APRS weather stations
-COMMENT = "Surabaya WX Station -- A collaborative project by UKDC and ORARI Lokal Surabaya. T/H: Rooftop| W/P: Juanda| Rain:YB3RDW"
+COMMENT = "Surabaya WX Station -- A collaborative project by UKDC and ORARI Lokal Surabaya. T/H: Rooftop| W/P: Juanda| Rain:YH3NPX-2"
 
 # --- Logging Setup ---
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -138,7 +144,8 @@ def format_aprs_weather(
     """Builds a standard APRS Position Weather Report (@DDHHMMz)."""
     utc_now = datetime.now(timezone.utc).strftime("%d%H%Mz")
 
-    wdir_str = f"{int(wind_dir) % 360:03d}" if wind_dir is not None else "..."
+    #wdir_str = f"{int(wind_dir) % 360:03d}" if wind_dir is not None else "..."
+    wdir_str = f"{wind_dir % 360:03d}" if wind_dir is not None else "..."
 
     if wind_speed_kmh is not None:
         wind_speed_mph = wind_speed_kmh * 0.621371
@@ -171,6 +178,7 @@ def format_aprs_weather(
         f"c{wdir_str}s{wspeed_str}g{wgust_str}t{temp_str}"
         f"r{r1_str}p{r24_str}P{rmid_str}h{hum_str}b{press_str}{COMMENT}"
     )
+
 
 def send_to_aprs_is(wx_payload):
     """Sends formatted APRS weather packet to APRS-IS server via TCP socket."""
@@ -272,5 +280,8 @@ def main():
         logging.info("Shutting down Gateway...")
     finally:
         modbus_client.close()
+
+
 if __name__ == "__main__":
     main()
+
