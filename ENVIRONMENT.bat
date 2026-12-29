@@ -1,0 +1,1 @@
+emjsl\.venv\Scripts\activate
